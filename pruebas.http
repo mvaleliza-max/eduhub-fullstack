@@ -1,0 +1,119 @@
+POST http://127.0.0.1:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "nombre": "Profesor Juan",
+  "email": "profesor.juan@example.com",
+  "password": "Password123!",
+  "rol": "profesor"
+}
+
+
+### 1. Iniciar sesión como profesor
+POST http://127.0.0.1:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "profesor.juan@example.com",
+  "password": "Password123!"
+}
+
+###
+
+### 2. Crear Curso (Pega directamente el token recibido del login)
+POST http://127.0.0.1:3000/api/courses
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzg2Nzk5MzkwLCJleHAiOjE3ODY4ODU3OTB9.An9qxIvmI3cf-qwevaGLvd6EZeLdRPNPSxTUB4EQCa0
+Content-Type: application/json
+
+{
+  "titulo": "Curso de Node.js y Express desde Cero",
+  "descripcion": "Aprende a construir APIs RESTful profesionales con Express, Sequelize y MySQL.",
+  "precio": 49.99
+}
+
+### ==========================================
+### PRUEBAS DE CURSOS (CRUD COMPLETO)
+### ==========================================
+
+### 1. Obtener todos los cursos (Público - Sin Token)
+GET http://127.0.0.1:3000/api/courses
+
+###
+
+### 2. Obtener un curso por ID (Público - Sin Token)
+GET http://127.0.0.1:3000/api/courses/1
+
+###
+
+### 3. Actualizar un Curso (Protegido - Requiere Token de Profesor/Admin)
+PUT http://127.0.0.1:3000/api/courses/1
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzg2Nzk3ODAxLCJleHAiOjE3ODY4ODQyMDF9.C1QCRCo57Byv-sTaFJeWE1-cKfNxiSaIZ4IkFuEnzJM
+Content-Type: application/json
+
+{
+  "titulo": "Curso de Node.js, Express y MySQL (Actualizado)",
+  "precio": 59.99
+}
+
+###
+
+### 4. Eliminar un Curso (Protegido - Requiere Token de Profesor/Admin)
+DELETE http://127.0.0.1:3000/api/courses/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzg2Nzk3ODAxLCJleHAiOjE3ODY4ODQyMDF9.C1QCRCo57Byv-sTaFJeWE1-cKfNxiSaIZ4IkFuEnzJM
+
+###
+
+
+### ==========================================
+### PRUEBAS DE INSCRIPCIONES
+### ==========================================
+
+### 1. Registrar usuario como Estudiante
+POST http://127.0.0.1:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "nombre": "Estudiante Pedro",
+  "email": "pedro.estudiante@example.com",
+  "password": "Password123!",
+  "rol": "estudiante"
+}
+
+###
+
+### 2. Login de Estudiante
+# @name loginEstudiante
+POST http://127.0.0.1:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "pedro.estudiante@example.com",
+  "password": "Password123!"
+}
+
+###
+
+### 3. Inscribirse a un Curso (POST /api/enrollments)
+POST http://127.0.0.1:3000/api/enrollments
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywiaWF0IjoxNzg2Nzk5MjM5LCJleHAiOjE3ODY4ODU2Mzl9.I6tGwbAd1qNApWSRS_rNbjnIY4mQxdeOss4xxlf6MqE
+Content-Type: application/json
+
+{
+  "cursoId": 2
+}
+
+###
+
+### 4. Ver mis Cursos Inscritos (GET /api/enrollments/my-courses)
+GET http://127.0.0.1:3000/api/enrollments/my-courses
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywiaWF0IjoxNzg2Nzk5MjM5LCJleHAiOjE3ODY4ODU2Mzl9.I6tGwbAd1qNApWSRS_rNbjnIY4mQxdeOss4xxlf6MqE
+
+###
+
+### 5. Cancelar Inscripción (DELETE /api/enrollments/1)
+DELETE http://127.0.0.1:3000/api/enrollments/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywiaWF0IjoxNzg2Nzk5MjM5LCJleHAiOjE3ODY4ODU2Mzl9.I6tGwbAd1qNApWSRS_rNbjnIY4mQxdeOss4xxlf6MqE
+
+### Obtener Perfil Actual (Verificación de Sesión Frontend)
+GET http://127.0.0.1:3000/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywiaWF0IjoxNzg2ODAxNTYxLCJleHAiOjE3ODY4ODc5NjF9.XwjRYHmPPtecEWVH9AxCm5fn3PIhwmFXKo_9AuLcTpw
